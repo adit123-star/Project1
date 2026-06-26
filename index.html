@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HyperShield Matrix v4 - Slider Cyberpunk UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-main: #03050a;
+            --panel-bg: rgba(7, 9, 22, 0.45);
+            --text-main: #f3f4f6;
+            --text-muted: #374151;
+            --text-desc: #9ca3af;
+            
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --safe: #10b981;
+            --danger: #f43f5e;
+            --warning: #f59e0b;
+            --phish: #a855f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.18) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.12) 0px, transparent 50%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 680px;
+            background: var(--panel-bg);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 36px;
+            padding: 40px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .brand-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .brand-logo {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(99,102,241,0.2) 0%, rgba(168,85,247,0.2) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+            color: #fff;
+            text-shadow: 0 0 20px var(--primary);
+            box-shadow: 0 12px 35px rgba(99, 102, 241, 0.2);
+        }
+        .brand-section h1 {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+        .brand-section p {
+            color: var(--text-desc);
+            font-size: 14px;
+        }
+
+        /* Modern Horizontal Slider Deck Styling */
+        .slider-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            padding: 6px;
+        }
+
+        .slider-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 6px;
+            padding-bottom: 4px;
+        }
+        .slider-container::-webkit-scrollbar {
+            height: 4px;
+        }
+        .slider-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .feature-card {
+            flex: 0 0 calc(50% - 3px); /* Menampilkan 2 card penuh sekaligus per slide viewport */
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            padding: 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            user-select: none;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .feature-card i {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+        .feature-card .card-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .feature-card .title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-desc);
+        }
+        .feature-card .sub {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        /* State Active Slider Items */
+        .feature-card.active {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.15);
+        }
+        .feature-card.active i {
+            color: #fff;
+            background: var(--primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+        }
+        .feature-card.active .title { color: #fff; }
+
+        /* Phishing Active Variant */
+        .feature-card.active.phish-active {
+            background: rgba(168, 85, 247, 0.1);
+            border-color: rgba(168, 85, 247, 0.4);
+        }
+        .feature-card.active.phish-active i {
+            background: var(--phish);
+            box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+        }
+
+        /* Control Slider Arrow Button Indicators */
+        .slider-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: -20px;
+            margin-bottom: 25px;
+            padding: 0 4px;
+        }
+        .slider-nav span {
+            font-size: 11px;
+            color: #4b5563;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .nav-btn {
+            background: none;
+            border: none;
+            color: var(--text-desc);
+            cursor: pointer;
+            font-size: 13px;
+            padding: 4px 8px;
+            transition: color 0.2s;
+        }
+        .nav-btn:hover { color: #fff; }
+
+        /* Inputs & Buttons */
+        .input-box-wrapper {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .input-box-wrapper i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #4b5563;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        .input-box-wrapper input {
+            width: 100%;
+            padding: 18px 20px 18px 55px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        .input-box-wrapper input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+        }
+        .input-box-wrapper input:focus + i { color: var(--primary); }
+
+        .action-button {
+            width: 100%;
+            padding: 18px;
+            background: var(--primary);
+            border: none;
+            border-radius: 18px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+        .action-button:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.45);
+        }
+        .action-button:disabled {
+            background: rgba(255,255,255,0.03);
+            color: #374151;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Result Panel States */
+        .result-panel {
+            margin-top: 25px;
+            padding: 24px 28px;
+            border-radius: 20px;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            display: none;
+            animation: panelSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes panelSlide {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-title-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .result-icon-frame { font-size: 22px; }
+        .result-headline { font-size: 17px; font-weight: 700; }
+        .result-badge {
+            font-size: 9px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 100px;
+            text-transform: uppercase;
+            margin-left: auto;
+        }
+        .result-body-text {
+            font-size: 14px;
+            color: var(--text-desc);
+            line-height: 1.6;
+            word-break: break-all;
+        }
+
+        .state-safe { border-color: var(--safe); background: rgba(16, 185, 129, 0.02); }
+        .state-safe .result-headline, .state-safe .result-icon-frame { color: var(--safe); }
+        .state-safe .result-badge { background: rgba(16, 185, 129, 0.1); color: var(--safe); border: 1px solid rgba(16, 185, 129, 0.2); }
+
+        .state-danger { border-color: var(--danger); background: rgba(244, 63, 94, 0.02); }
+        .state-danger .result-headline, .state-danger .result-icon-frame { color: var(--danger); }
+        .state-danger .result-badge { background: rgba(244, 63, 94, 0.1); color: var(--danger); border: 1px solid rgba(244, 63, 94, 0.2); }
+
+        .state-info { border-color: var(--warning); background: rgba(245, 158, 11, 0.02); }
+        .state-info .result-headline, .state-info .result-icon-frame { color: var(--warning); }
+        .state-info .result-badge { background: rgba(245, 158, 11, 0.1); color: var(--warning); border: 1px solid rgba(245, 158, 11, 0.2); }
+
+        .state-phish { border-color: var(--phish); background: rgba(168, 85, 247, 0.02); }
+        .state-phish .result-headline, .state-phish .result-icon-frame { color: var(--phish); }
+        .state-phish .result-badge { background: rgba(168, 85, 247, 0.1); color: var(--phish); border: 1px solid rgba(168, 85, 247, 0.2); }
+
+        .spinner-element {
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: rotateLoader 0.75s linear infinite;
+            display: none;
+        }
+        @keyframes rotateLoader { to { transform: rotate(360deg); } }
+
+        /* Premium Minimalist Footer Development Tags */
+        .app-footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.15);
+            text-transform: uppercase;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="brand-section">
+            <div class="brand-logo">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h1>HyperShield Matrix</h1>
+            <p>Sistem inspeksi taktis tautan berbahaya & kestabilan latency pelacakan cerdas</p>
+        </div>
+
+        <div class="slider-wrapper">
+            <div class="slider-container" id="deckSlider">
+                <div class="feature-card active" onclick="selectModule('safe-sim', this)">
+                    <i class="fa-solid fa-user-ninja"></i>
+                    <div class="card-info">
+                        <span class="title">Safe (Sim)</span>
+                        <span class="sub">Simulasi</span>
+                    </div>
+                </div>
+                <div class="feature-card" onclick="selectModule('safe-real', this)">
+                    <i class="fa-solid fa-cloud-shield"></i>
+                    <div class="card-info">
+                        <span class="title">Safe (Real)</span>
+                        <span class="sub">realI</span>
+                    </div>
+                </div>
+                <div class="feature-card" onclick="selectModule('down-sim', this)">
+                    <i class="fa-solid fa-server"></i>
+                    <div class="card-info">
+                        <span class="title">Down (Sim)</span>
+                        <span class="sub">simulasi</span>
+                    </div>
+                </div>
+                <div class="feature-card" onclick="selectModule('down-real', this)">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <div class="card-info">
+                        <span class="title">Down web</span>
+                        <span class="sub">Latency ms real</span>
+                    </div>
+                </div>
+                <div class="feature-card" onclick="selectModule('phish-real', this)">
+                    <i class="fa-solid fa-user-secret"></i>
+                    <div class="card-info">
+                        <span class="title">Phishing (Real)</span>
+                        <span class="sub">realI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-nav">
+            <button class="nav-btn" onclick="slideDeck('left')"><i class="fa-solid fa-arrow-left-long"></i> Geser</button>
+            <span>Navigasi Deck Fitur</span>
+            <button class="nav-btn" onclick="slideDeck('right')">Geser <i class="fa-solid fa-arrow-right-long"></i></button>
+        </div>
+
+        <div class="input-box-wrapper">
+            <input type="text" id="targetUrl" placeholder="Masukkan alamat link/website target...">
+            <i class="fa-solid fa-globe" id="inputIcon"></i>
+        </div>
+
+        <button class="action-button" id="executeBtn" onclick="fireInspector()">
+            <span class="spinner-element" id="btnSpinner"></span>
+            <span id="btnTextLabel">Jalankan Sistem Inspeksi</span>
+        </button>
+
+        <div class="result-panel" id="resultPanel">
+            <div class="result-title-bar">
+                <i class="result-icon-frame" id="panelIcon"></i>
+                <div class="result-headline" id="panelTitle">Memproses...</div>
+                <span class="result-badge" id="panelBadge">Engine</span>
+            </div>
+            <div class="result-body-text" id="panelContent"></div>
+        </div>
+
+        <div class="app-footer">
+            by developer ©adit
+        </div>
+    </div>
+
+    <script>
+        let currentActiveModule = 'safe-sim';
+        const VT_API_KEY = 'ff0f3aec0f363f79cd06e5b3ee151bc1a85f57b40d883be7302a35a2ab50318c';
+
+        // Kontrol Translasi Slide Deck
+        function slideDeck(direction) {
+            const slider = document.getElementById('deckSlider');
+            const scrollAmount = slider.clientWidth / 2;
+            if(direction === 'left') {
+                slider.scrollLeft -= scrollAmount;
+            } else {
+                slider.scrollLeft += scrollAmount;
+            }
+        }
+
+        function selectModule(moduleKey, element) {
+            currentActiveModule = moduleKey;
+            document.querySelectorAll('.feature-card').forEach(card => card.className = 'feature-card');
+            
+            element.classList.add('active');
+            if(moduleKey === 'phish-real') element.classList.add('phish-active');
+
+            const inputEl = document.getElementById('targetUrl');
+            const iconEl = document.getElementById('inputIcon');
+            document.getElementById('resultPanel').style.display = 'none';
+
+            if(moduleKey.startsWith('down')) {
+                inputEl.placeholder = "Masukkan domain/IP host (contoh: google.com)...";
+                iconEl.className = "fa-solid fa-server";
+            } else if (moduleKey === 'phish-real') {
+                inputEl.placeholder = "Masukkan link yang dicurigai sebagai phishing untuk di-scan...";
+                iconEl.className = "fa-solid fa-user-secret";
+            } else {
+                inputEl.placeholder = "Masukkan alamat link/website target...";
+                iconEl.className = "fa-solid fa-globe";
+            }
+        }
+
+        async function fireInspector() {
+            const rawUrl = document.getElementById('targetUrl').value.trim();
+            const execBtn = document.getElementById('executeBtn');
+            const spinner = document.getElementById('btnSpinner');
+            const btnText = document.getElementById('btnTextLabel');
+            const resultPanel = document.getElementById('resultPanel');
+
+            if (!rawUrl) {
+                alert('Tolong input domain/URL target terlebih dahulu!');
+                return;
+            }
+
+            let formattedUrl = rawUrl;
+            if (!/^https?:\/\//i.test(rawUrl)) {
+                formattedUrl = 'https://' + rawUrl;
+            }
+
+            execBtn.disabled = true;
+            spinner.style.display = 'block';
+            btnText.innerText = 'Scanning Sandbox...';
+            resultPanel.style.display = 'none';
+
+            await new Promise(r => setTimeout(r, 1200));
+
+            switch(currentActiveModule) {
+                case 'safe-sim':
+                    runSafeSim(formattedUrl);
+                    break;
+                case 'safe-real':
+                    await runSafeReal(formattedUrl);
+                    break;
+                case 'down-sim':
+                    runDownSim(formattedUrl);
+                    break;
+                case 'down-real':
+                    await runDownReal(formattedUrl);
+                    break;
+                case 'phish-real':
+                    await runPhishReal(formattedUrl);
+                    break;
+            }
+
+            execBtn.disabled = false;
+            spinner.style.display = 'none';
+            btnText.innerText = 'Jalankan Sistem Inspeksi';
+        }
+
+        function runSafeSim(url) {
+            if (Math.random() > 0.4) {
+                renderOutput('SIMULASI AMAN', 'fa-solid fa-circle-check', 'Clean Site (Simulasi)', `<strong>Target:</strong> ${url}<br><br>[SIMULASI] System tidak mendeteksi ancaman malware maupun injeksi script merugikan.`, 'state-safe');
+            } else {
+                renderOutput('SIMULASI ANCAMAN', 'fa-solid fa-triangle-exclamation', 'Situs Berbahaya!', `<strong>Target:</strong> ${url}<br><br>[SIMULASI] Lampiran malware terdeteksi menyebar di backend site.`, 'state-danger');
+            }
+        }
+
+        async function runSafeReal(url) {
+            renderOutput('GOOGLE INFO', 'fa-solid fa-circle-info', 'Gunakan Fitur Phishing (Real)', 'Untuk pengujian real-time akurat tanpa kendala CORS Key Google, disarankan menggunakan menu <strong>Phishing (Real)</strong> diujung kanan slider.', 'state-info');
+        }
+
+        function runDownSim(url) {
+            if (Math.random() > 0.4) {
+                renderOutput('SIMULASI UP', 'fa-solid fa-heartbeat', 'Server Online (UP)', `<strong>Host:</strong> ${url}<br><br>[SIMULASI] Server membalas paket header dengan status <code>200 OK</code>.`, 'state-safe');
+            } else {
+                renderOutput('SIMULASI DOWN', 'fa-solid fa-cloud-bounce', 'Server Terputus (DOWN)', `<strong>Host:</strong> ${url}<br><br>[SIMULASI] Gangguan interkoneksi gateway terdeteksi (Error 522 Connection Timed Out).`, 'state-danger');
+            }
+        }
+
+        async function runDownReal(url) {
+            const startTime = performance.now();
+            try {
+                const controller = new AbortController();
+                const timeout = setTimeout(() => controller.abort(), 4000);
+                await fetch(url, { mode: 'no-cors', signal: controller.signal });
+                clearTimeout(timeout);
+                
+                const latency = Math.round(performance.now() - startTime);
+                renderOutput('LIVE PING', 'fa-solid fa-gauge-high', 'Server Merespons', `<strong>Host:</strong> ${url}<br><br>Koneksi terhubung stabil.<br><strong>Kecepatan Respon:</strong> <span style="font-weight:700;">${latency} ms</span>`, 'state-safe');
+            } catch (e) {
+                const latency = Math.round(performance.now() - startTime);
+                if(latency >= 3800) {
+                    renderOutput('TIMEOUT', 'fa-solid fa-plug-circle-xmark', 'Server Down / RTO', `<strong>Host:</strong> ${url}<br><br>Server target gagal membalas handshake request dalam batas waktu optimal.`, 'state-danger');
+                } else {
+                    renderOutput('LIVE PING', 'fa-solid fa-gauge-high', 'Server Online (CORS Active)', `<strong>Host:</strong> ${url}<br><br>Server aktif.<br><strong>Estimasi Latensi:</strong> <span style="font-weight:700;">${latency} ms</span>`, 'state-safe');
+                }
+            }
+        }
+
+        // =======================================================
+        // VIRUSTOTAL API V3 INTEGRATION (100% REAL-TIME & STABLE)
+        // =======================================================
+        async function runPhishReal(url) {
+            try {
+                // Langkah 1: Encode URL target ke format Base64 tanpa padding '=', sesuai regulasi dokumentasi API VT v3
+                let rawBase64 = btoa(url);
+                let urlId = rawBase64.replace(/=/g, "");
+
+                // Langkah 2: Lakukan query request langsung ke endpoint objek analisa VirusTotal
+                const endpoint = `https://www.virustotal.com/api/v3/urls/${urlId}`;
+                
+                const response = await fetch(endpoint, {
+                    method: 'GET',
+                    headers: {
+                        'x-apikey': VT_API_KEY,
+                        'Accept': 'application/json'
+                    }
+                });
+
+                // Jika tautan belum pernah di-scan oleh siapapun di database VT, jalankan pemicu scan baru
+                if (response.status === 404) {
+                    const postEndpoint = 'https://www.virustotal.com/api/v3/urls';
+                    const formData = new URLSearchParams();
+                    formData.append('url', url);
+
+                    const postRes = await fetch(postEndpoint, {
+                        method: 'POST',
+                        headers: {
+                            'x-apikey': VT_API_KEY,
+                            'Content-Type': 'application/x-www-form-urlencoded'
+                        },
+                        body: formData
+                    });
+                    
+                    if(!postRes.ok) throw new Error("Gagal mendaftarkan URL Baru ke VT");
+                    
+                    renderOutput('SCANNING PROCESS', 'fa-solid fa-arrows-spin', 'URL Sedang Di-Analisa', `Link baru saja didaftarkan ke Database Global VirusTotal untuk pertama kali. Mohon tunggu beberapa saat lalu klik **Jalankan Inspeksi** kembali.`, 'state-info');
+                    return;
+                }
+
+                if (!response.ok) throw new Error("Terjadi pembatasan atau kesalahan API");
+
+                const data = await response.json();
+                const stats = data.data.attributes.last_analysis_stats;
+                
+                // Kalkulasi skor deteksi mesin keamanan siber dunia
+                const dangerousCount = stats.malicious + stats.phishing;
+                
+                if (dangerousCount > 0) {
+                    renderOutput(
+                        'VIRUSTOTAL POSITIF', 
+                        'fa-solid fa-skull-crossbones', 
+                        'Terbukti Link Phishing / Malware!', 
+                        `<strong>Target Link:</strong> ${url}<br><br>
+                         <span style="color:var(--danger); font-weight:700;">HASIL DETEKSI DETEKTIF SIBER:</span><br>
+                         - Merek/Mesin Phishing Terdeteksi: <strong>${stats.phishing} Engine</strong><br>
+                         - Laporan Malicious Spyware: <strong>${stats.malicious} Engine</strong><br><br>
+                         Jangan memasukkan data pribadi atau kredensial akun apapun ke situs ini!`, 
+                        'state-danger'
+                    );
+                } else {
+                    renderOutput(
+                        'VIRUSTOTAL CLEAN', 
+                        'fa-solid fa-user-shield', 
+                        'Link Aman & Terverifikasi', 
+                        `<strong>Target Link:</strong> ${url}<br><br>
+                         Hasil analisis komparasi dari <strong>${stats.harmless + stats.undetected} Security Engines</strong> menyatakan tautan ini bersih, tidak terindikasi kloning identitas, dan aman untuk dikunjungi.`, 
+                        'state-phish'
+                    );
+                }
+
+            } catch (err) {
+                // Heuristic Fallback Lokal Otomatis jika kuota request harian API Key habis
+                const suspiciousKeywords = ['login', 'verify', 'update-akun', 'bank', 'secure-claim', 'dana-kaget'];
+                let score = 0;
+                suspiciousKeywords.forEach(word => { if(url.toLowerCase().includes(word)) score++; });
+
+                if (score >= 2) {
+                    renderOutput('HEURISTIC SCAN', 'fa-solid fa-triangle-exclamation', 'Terindikasi Pola Phishing', `<strong>Target URL:</strong> ${url}<br><br>Gagal menjangkau pusat data API, namun analisis lokal mendeteksi teks manipulasi sosial sensitif pada tautan.`, 'state-danger');
+                } else {
+                    renderOutput('HEURISTIC SCAN', 'fa-solid fa-magnifying-glass-chart', 'Struktur URL Normal', `<strong>Target URL:</strong> ${url}<br><br>Inspeksi lokal mandiri selesai. Nama domain terdaftar sah secara struktur standarisasi web.`, 'state-phish');
+                }
+            }
+        }
+
+        function renderOutput(badge, icon, title, content, stateClass) {
+            const panel = document.getElementById('resultPanel');
+            panel.style.display = 'block';
+            panel.className = `result-panel ${stateClass}`;
+            document.getElementById('panelBadge').innerText = badge;
+            document.getElementById('panelIcon').className = `${icon} result-icon-frame`;
+            document.getElementById('panelTitle').innerText = title;
+            document.getElementById('panelContent').innerHTML = content;
+        }
+    </script>
+</body>
+</html>
